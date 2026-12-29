@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>White INC Africa</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b1020;font-family:Arial,Helvetica,sans-serif;color:#fff}
+#game{position:fixed;inset:0}canvas{display:block}
+.panel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,#1d3a6e 0%,#0b1020 65%);z-index:20}
+.card{width:min(980px,94vw);max-height:94vh;overflow:auto;background:rgba(10,16,34,.92);border:2px solid #f5b301;border-radius:16px;padding:22px;box-shadow:0 20px 60px #000}
+h1{margin:0;font-size:52px;letter-spacing:2px;color:#f5b301;text-shadow:3px 3px 0 #000}
+.sub{color:#cfe3ff;margin:4px 0 14px}.owner{color:#fff;font-weight:bold}
+#countries{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;max-height:42vh;overflow:auto;padding-right:4px}
+.country{background:#16264d;border:1px solid #33579e;border-radius:10px;padding:9px;cursor:pointer;text-align:left;color:#fff}
+.country:hover,.country.sel{background:#f5b301;color:#111;border-color:#fff}
+.country b{display:block;font-size:16px}.country span{font-size:12px;opacity:.85}
+button{background:#f5b301;color:#111;border:0;border-radius:10px;padding:12px 20px;font-size:17px;font-weight:bold;cursor:pointer}
+button.ghost{background:#223a6e;color:#fff}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10;display:none}
+#topright{position:absolute;top:14px;right:16px;text-align:right;text-shadow:2px 2px 0 #000}
+#stars{font-size:30px;color:#ffd23f;letter-spacing:3px}#money{font-size:28px;color:#7CFC00;font-weight:bold}
+#clock{font-size:18px;color:#cfe3ff}#healthwrap{width:220px;height:14px;background:#400;border:2px solid #fff;margin-left:auto}
+#health{height:100%;background:#e33;width:100%}
+#minimap{position:absolute;left:16px;bottom:16px;width:190px;height:190px;border:3px solid #fff;border-radius:50%;background:#20301f}
+#speed{position:absolute;right:18px;bottom:16px;font-size:34px;font-weight:bold;text-shadow:2px 2px 0 #000;text-align:right}
+#speed small{display:block;font-size:13px;color:#cfe3ff}
+#mission{position:absolute;top:14px;left:16px;background:rgba(0,0,0,.55);padding:10px 14px;border-left:5px solid #f5b301;border-radius:8px;max-width:380px}
+#toast{position:absolute;top:22%;left:50%;transform:translateX(-50%);font-size:30px;font-weight:bold;color:#ffd23f;text-shadow:3px 3px 0 #000;text-align:center}
+#prompt{position:absolute;bottom:24%;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.65);padding:8px 16px;border-radius:20px;font-size:17px}
+#musicbar{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);pointer-events:auto;background:rgba(0,0,0,.6);padding:7px 12px;border-radius:22px;display:flex;gap:8px;align-items:center}
+#musicbar button{padding:5px 11px;font-size:14px}#track{font-size:13px;color:#cfe3ff;max-width:240px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hidden{display:none!important}.keys{line-height:1.75;color:#dbe9ff}.keys b{color:#ffd23f}
+select,input[type=range]{accent-color:#f5b301}
+</style></head><body>
+<div id="game"></div>
+<div id="menu" class="panel"><div class="card">
+<h1>WHITE INC AFRICA</h1>
+<div class="sub">Open-world African cities &bull; drive, work, race, explore all 54 countries<br>
+<span class="owner">Owner: Tylor White</span> &bull; &copy; Tylor White</div>
+<div class="row" style="margin:0 0 10px"><b>Choose your country:</b>
+<input id="search" placeholder="Search country or capital..." style="padding:9px;border-radius:8px;border:1px solid #33579e;background:#0d1834;color:#fff;min-width:230px">
+<span id="selInfo"></span></div>
+<div id="countries"></div>
+<div class="row">
+<button id="play">&#9654; PLAY</button>
+<button id="how" class="ghost">Controls</button>
+<label>Quality <select id="quality"><option value="high">High</option><option value="low">Low (faster)</option></select></label>
+<span id="saveInfo" style="color:#9fc2ff"></span>
+</div>
+<div id="controls" class="keys hidden">
+<b>W A S D</b> move / drive &nbsp; <b>Shift</b> run &nbsp; <b>Space</b> jump / handbrake<br>
+<b>F</b> enter / exit car &nbsp; <b>H</b> horn &nbsp; <b>M</b> mission &nbsp; <b>R</b> respawn &nbsp; <b>Esc/P</b> pause<br>
+<b>Mouse drag</b> camera &nbsp; <b>Wheel</b> zoom &nbsp; <b>N</b> next song &nbsp; <b>1-6</b> spawn modern car near you<br>
+Earn money with taxi fares, deliveries and checkpoint races. Speeding, crashing and taking cars attracts police - lose them to clear your stars.
+</div>
+</div></div>
+<div id="pause" class="panel hidden"><div class="card" style="width:min(520px,94vw)">
+<h1 style="font-size:36px">PAUSED</h1><div class="keys" id="pauseInfo"></div>
+<div class="row"><button id="resume">Resume</button><button id="changeCountry" class="ghost">Change country</button><button id="resetSave" class="ghost">Reset save</button></div>
+</div></div>
+<div id="hud">
+<div id="mission"></div>
+<div id="topright"><div id="stars"></div><div id="money"></div><div id="clock"></div>
+<div id="healthwrap"><div id="health"></div></div></div>
+<canvas id="minimap" width="190" height="190"></canvas>
+<div id="speed"></div><div id="toast"></div><div id="prompt" class="hidden"></div>
+<div id="musicbar"><button id="prevTrack">&#9198;</button><button id="playTrack">&#9654;</button><button id="nextTrack">&#9197;</button>
+<span id="track">No soundtrack yet - add songs to assets/music</span>
+<input id="vol" type="range" min="0" max="1" step="0.05" value="0.7" style="width:80px"></div>
+</div>
+<script src="js/three.min.js"></script>
+<script src="js/countries.js"></script>
+<script src="js/playlist.js"></script>
+<script src="js/game.js"></script>
+</body></html>
