@@ -1,7 +1,17 @@
-# WHITE INC AFRICA
+# WHITE INC AFRICA — v2
 
 Open-world African city game for PC. Drive, work taxi/delivery jobs, race checkpoints,
 explore the capital city of any of the **54 African countries**.
+
+**v2 visual overhaul:** golden-hour sunset with long shadows and warm fog, wet
+reflective asphalt with puddles and light streaks, detailed cars (LED light bars,
+silver rims, spoilers, mirrors, wheel spray), brick/glass shopfront streets,
+cycling traffic lights, zebra crossings, and a reference-style HUD — circular
+minimap with north marker, objective banner with live distance, and a big
+speedometer with gear + RPM bar. You spawn in a dark-grey sports car on the main
+avenue facing the landmark, in the correct lane for the country's driving side.
+Pick **Quality: Low** on the menu for faster frame rates on weaker PCs
+(fewer shadows/reflections/spray).
 
 **Owner: Tylor White** • © Tylor White
 
@@ -39,4 +49,6 @@ Engine, horn, crash and UI sounds are synthesised in-game.
 ## Honest scope
 This is a polished browser-tech 3D open-world prototype (Three.js + Electron), not a
 AAA engine game: one themed capital-city map per country rather than a full country map,
-stylised low-poly cars/buildings, simple traffic/pedestrian AI, no weapons/gore.
+stylised cars/buildings, simple traffic/pedestrian AI (traffic does not obey the
+traffic lights yet), no weapons/gore. Wet-road reflections are faked with
+environment maps, puddles and light streaks rather than true planar reflections.
